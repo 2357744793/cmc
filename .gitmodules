@@ -1,0 +1,17 @@
+[submodule "third-party/CMSIS_6"]
+	path = third-party/CMSIS_6
+	url = https://github.com/ARM-software/CMSIS_6.git
+[submodule "third-party/uC-OS3"]
+	path = third-party/uC-OS3
+	url = https://github.com/weston-embedded/uC-OS3.git
+[submodule "third-party/uC-CPU"]
+	path = third-party/uC-CPU
+	url = https://github.com/weston-embedded/uC-CPU.git
+[submodule "third-party/uC-LIB"]
+	path = third-party/uC-LIB
+	url = https://github.com/weston-embedded/uC-LIB.git
+[submodule "third-party/light"]
+	path = third-party/light
+	url = git@github.com:chu-mirror/light.git
+[submodule "third-party/light/"]
+	branch = main

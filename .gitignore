@@ -1,0 +1,10 @@
+*~
+*.elf
+*.map
+*.o
+compile_commands.json
+.cache
+.vscode
+GPATH
+G*TAGS
+*.pdf
