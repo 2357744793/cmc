@@ -65,8 +65,7 @@
 
 
 #define  SET_LANGUAGE           0x0012	//设置语言地址
-uint8_t ReceiveBuff[64];
-uint8_t TransBUFF[64];
+
 void Delay_EEP(uint16_t temp);
 
 void UARTScreen_INIT(void);
@@ -319,7 +318,7 @@ typedef struct
 
 }Screen_Operate,*pScreen_Operate;
 
-Screen_Operate SCR_OP;
+
 
 
 
@@ -345,7 +344,7 @@ typedef struct
 
 }PRINT_DATA,*pPRINT_DATA;
 
-PRINT_DATA PRINT_data;
+
 
 #define ELEC_reverse	(uint32_t)0x04040404
 

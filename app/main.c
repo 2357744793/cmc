@@ -19,10 +19,10 @@
 #include "prose.h"
 
 #include "light.h"
-#include "tasks.h"
 
 #include "PCF8563.h"
 #include "datetime.h"
+#include "UART_screen.h"
 
 OS_TCB AppTaskStartTCB;
 CPU_STK AppTaskStartStk[TASK_START_STK_SIZE];
@@ -457,7 +457,7 @@ AppTaskStart(void *p_arg)
     assert(err == OS_ERR_NONE);
 #endif
 
-    // create_tasks();
+     create_tasks();
 
     EnableNvic(PORTB_IRQn, IrqLevel1, TRUE);
 

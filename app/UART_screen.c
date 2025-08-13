@@ -11,8 +11,15 @@
 #include "stdint.h"
 #include "uart_.h"
 #include "uart.h"
+#include "light.h"
+#include "deque.h"
 
 extern float64_t temperature;
+uint8_t ReceiveBuff[64] = {0};
+uint8_t TransBUFF[64];
+Screen_Operate SCR_OP;
+PRINT_DATA PRINT_data;
+static Deque screen_uart_queue;
 
 /*串口屏数据初始化函数
  * 输入参数：
@@ -169,9 +176,13 @@ void Receive_data(void)
 {
 	uint32_t addr;
 	uint8_t i = 0;
+
+	// Uart_ClrIsr(M0P_UART1, UartRC);
+	// Uart_EnableIrq(M0P_UART1, UartRxIrq);
+
 	while(Uart_GetStatus(SCREEN_UART_PORT, UartRC) != FALSE)	//是否有数据接收
 	{
-		ReceiveBuff[i] = Uart_ReceiveData(SCREEN_UART_PORT);
+		ReceiveBuff[i] = Uart_ReceiveData(M0P_UART1);
 		if((ReceiveBuff[0] == 0xA5) && (ReceiveBuff[1] == 0x5A))//帧头固定两位
 		{
 			if(ReceiveBuff[3] == 0x83)		//读屏幕变量存储器指令
@@ -1397,4 +1408,21 @@ void JUDGE_NEW_EEPROM(void)
 void FUNC_RECORD_INIT(void)
 {
 
+}
+
+void Uart1_IRQHandler(void)
+{
+	static uint8_t u8RxData;
+	CPU_SR_ALLOC();
+
+    CPU_CRITICAL_ENTER();
+    OSIntEnter();
+    CPU_CRITICAL_EXIT();
+	if (Uart_GetStatus(M0P_UART1, UartRC))
+	{
+		Uart_ClrStatus(M0P_UART1, UartRC);
+		u8RxData = Uart_ReceiveData(M0P_UART1);
+		push_back(screen_uart_queue, VALUE(u8RxData));
+	}
+	
 }

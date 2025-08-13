@@ -91,18 +91,9 @@ app/CS1237.c \
 app/syscalls.c \
 app/UartPrinter.c \
 app/datetime.c \
-app/dimen.c \
-app/store.c \
-app/screen.c \
-app/testdata.c \
-app/test.c \
-app/show_dimen.c \
-app/fs_report.c \
-app/summary.c \
-app/machine.c \
 app/vocabulary.c \
-app/UartPrintTest.c\
 app/UART_screen.c\
+app/testdemo.c\
 app/main.c
 
 .SUFFIXES:
